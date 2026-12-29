@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+:root{font-family:Arial,Helvetica,sans-serif;color:#202938;background:#f4f6f9}
+body{margin:0;min-height:100vh;padding:40px 15px;background:#f4f6f9}
+.container{width:100%;max-width:520px;margin:0 auto;padding:30px;border:1px solid #edf0f4;border-radius:12px;background:#fff;box-shadow:0 5px 24px rgba(20,35,55,.08)}
+.page-header{text-align:center}h1{margin:0 0 8px;font-size:28px}.subtitle{margin:0 0 25px;color:#737d8c;font-size:14px}
+h2{margin:22px 0 16px;font-size:19px}.field{margin:0 0 16px}.field>label,legend{display:block;margin-bottom:7px;font-size:14px;font-weight:700}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password]{display:block;width:100%;min-height:42px;padding:10px 11px;border:1px solid #cbd1d9;border-radius:6px;background:#fff;color:#202938;font:inherit;font-size:14px}
+input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.gender{min-width:0;padding:0;border:0}.gender legend{padding:0}.radio{display:inline-flex!important;align-items:center;gap:6px;margin:0 16px 0 0;font-weight:400!important}
+.radio input,.terms input{accent-color:#2563eb}.terms{margin:20px 0}.terms label{display:flex;align-items:flex-start;gap:9px;font-size:14px}.terms input{margin:2px 0 0}
+button{display:flex;width:100%;min-height:46px;align-items:center;justify-content:center;gap:10px;padding:12px;border:0;border-radius:6px;background:#2563eb;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:#1d4ed8}button:disabled{cursor:not-allowed;opacity:.7}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.login{margin:20px 0 0;color:#667085;text-align:center;font-size:14px}.login a{color:#2563eb;text-decoration:none}.login a:hover{text-decoration:underline}
+.error{margin:6px 0 0;color:#b42318;font-size:13px}.message{margin:0 0 16px;padding:12px;border-radius:6px;font-size:14px}.message-success{background:#dcfce7;color:#166534}.message-error{background:#fee4e2;color:#b42318}
+hr{margin:24px 0;border:0;border-top:1px solid #e5e7eb}[hidden]{display:none!important}
+@media(max-width:520px){body{padding:18px 10px}.container{padding:23px 18px}h1{font-size:25px}.radio{margin-right:10px}}

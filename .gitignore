@@ -1,0 +1,7 @@
+
+node_modules/
+cypress/videos/
+cypress/screenshots/
+__pycache__/
+*.py[cod]
+*.db

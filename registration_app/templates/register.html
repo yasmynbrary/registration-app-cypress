@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Registration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='registration.js') }}" defer></script>
+</head>
+<body>
+<main class="container" data-testid="registration-page">
+  <header class="page-header" data-testid="page-header">
+    <h1 data-testid="page-title">Create an Account</h1>
+    <p class="subtitle" data-testid="page-subtitle">Register to get started.</p>
+  </header>
+  <div id="form-message" class="message" role="status" aria-live="polite"
+       data-testid="form-message" hidden></div>
+  <form id="registration-form" data-testid="registration-form" novalidate>
+    <section data-testid="personal-information-section">
+      <h2 data-testid="personal-information-heading">Personal Information</h2>
+      <div class="field" data-testid="full-name-field">
+        <label for="full_name" data-testid="full-name-label">Full Name *</label>
+        <input id="full_name" name="full_name" type="text" autocomplete="name" data-testid="full-name-input">
+        <p class="error" id="full-name-error" data-testid="full-name-error" hidden></p>
+      </div>
+      <div class="field" data-testid="email-field">
+        <label for="email" data-testid="email-label">Email Address *</label>
+        <input id="email" name="email" type="email" autocomplete="email" data-testid="email-input">
+        <p class="error" id="email-error" data-testid="email-error" hidden></p>
+      </div>
+      <div class="field" data-testid="phone-field">
+        <label for="phone" data-testid="phone-label">Phone Number *</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" data-testid="phone-input">
+        <p class="error" id="phone-error" data-testid="phone-error" hidden></p>
+      </div>
+      <div class="field" data-testid="dob-field">
+        <label for="dob" data-testid="dob-label">Date of Birth *</label>
+        <input id="dob" name="dob" type="date" max="{{ today }}" data-testid="dob-input">
+        <p class="error" id="dob-error" data-testid="dob-error" hidden></p>
+      </div>
+      <fieldset class="field gender" data-testid="gender-field">
+        <legend data-testid="gender-label">Gender *</legend>
+        <label class="radio" data-testid="gender-male-option"><input type="radio" name="gender" value="Male" data-testid="gender-male-input"> Male</label>
+        <label class="radio" data-testid="gender-female-option"><input type="radio" name="gender" value="Female" data-testid="gender-female-input"> Female</label>
+        <label class="radio" data-testid="gender-other-option"><input type="radio" name="gender" value="Other" data-testid="gender-other-input"> Other</label>
+        <p class="error" id="gender-error" data-testid="gender-error" hidden></p>
+      </fieldset>
+    </section>
+    <hr data-testid="section-divider">
+    <section data-testid="account-credentials-section">
+      <h2 data-testid="account-credentials-heading">Account Credentials</h2>
+      <div class="field" data-testid="password-field">
+        <label for="password" data-testid="password-label">Password *</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" data-testid="password-input">
+        <p class="error" id="password-error" data-testid="password-error" hidden></p>
+      </div>
+      <div class="field" data-testid="confirm-password-field">
+        <label for="confirm_password" data-testid="confirm-password-label">Confirm Password *</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" data-testid="confirm-password-input">
+        <p class="error" id="confirm-password-error" data-testid="confirm-password-error" hidden></p>
+      </div>
+      <div class="terms" data-testid="terms-field">
+        <label for="terms" data-testid="terms-label"><input id="terms" name="terms" type="checkbox" data-testid="terms-checkbox">
+          <span>I agree to the Terms and Conditions *</span></label>
+        <p class="error" id="terms-error" data-testid="terms-error" hidden></p>
+      </div>
+    </section>
+    <button type="submit" id="register-button" data-testid="register-button">
+      <span data-testid="register-button-text">Register</span>
+      <span class="spinner" data-testid="register-loading" hidden></span>
+    </button>
+  </form>
+  <p class="login" data-testid="login-prompt">Already have an account? <a href="/login" data-testid="login-link">Log in</a></p>
+</main>
+</body></html>
