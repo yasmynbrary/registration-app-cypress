@@ -115,8 +115,8 @@ it("Click Register Empty Full Name",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.fullNameError).should('be.visible')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.fullNameError).should('be.visible').and('contain.text','Please fill out this field.')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
 
 cy.get(s.emailError).should('not.be.visible')
 cy.get(s.phoneError).should('not.be.visible')
@@ -139,8 +139,9 @@ it("Click Register Empty Email",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.emailError).should('be.visible')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.emailError).should('be.visible').and('contain.text','Please fill out this field.')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.phoneError).should('not.be.visible')
@@ -164,8 +165,8 @@ it("Click Register Empty Phone",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.phoneError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.phoneError).should('be.visible').and('contain.text','Please fill out this field.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -187,8 +188,8 @@ it("Click Register Empty Date of Birth",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.dobError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.dobError).should('be.visible').and('contain.text','Please fill out this field.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -210,8 +211,8 @@ it("Click Register Empty Gender",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.genderError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.genderError).should('be.visible').and('contain.text','Please select a gender.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -233,8 +234,8 @@ it("Click Register Empty Password",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.passwordError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.passwordError).should('be.visible').and('contain.text','Please fill out this field.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -257,8 +258,8 @@ it("Click Register Empty Confirm Password",()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.confirmPasswordError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.confirmPasswordError).should('be.visible').and('contain.text','Please fill out this field.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -281,8 +282,8 @@ it("Click Register Without Accepting Terms and Conditions",()=>{
     cy.get(s.termsCheckbox).uncheck()
     cy.get(s.registerButton).click()
 
-    cy.get(s.formMessage).should('be.visible')
-    cy.get(s.termsError).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
+    cy.get(s.termsError).should('be.visible').and('contain.text','Please accept the Terms and Conditions.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -307,7 +308,7 @@ it('Click Register with Invalid Email',()=>{
     cy.get(s.registerButton).click()
 
     cy.get(s.emailError).should('be.visible').and('contain.text','Please enter a valid email address')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.phoneError).should('not.be.visible')
@@ -331,7 +332,7 @@ it('Click Register with Invalid Phone Number',()=>{
     cy.get(s.registerButton).click()
 
     cy.get(s.phoneError).should('be.visible').and('contain.text','Please enter a valid phone number')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -355,7 +356,7 @@ it('Click Register with Password Mismatch',()=>{
     cy.get(s.registerButton).click()
 
     cy.get(s.confirmPasswordError).should('be.visible').and('contain.text','Passwords do not match')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
@@ -378,8 +379,8 @@ it('Click Register with Invalid Date of Birth',()=>{
     cy.get(s.termsCheckbox).check()
     cy.get(s.registerButton).click()
 
-    cy.get(s.dobError).should('be.visible')
-    cy.get(s.formMessage).should('be.visible')
+    cy.get(s.dobError).should('be.visible').and('contain.text','Please enter a valid date.')
+    cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct the highlighted fields.')
 
 cy.get(s.fullNameError).should('not.be.visible')
 cy.get(s.emailError).should('not.be.visible')
