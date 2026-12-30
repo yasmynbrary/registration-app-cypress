@@ -1,4 +1,5 @@
 import {REGISTER_SELECTORS as s} from  '../support/selectors' ;
+const email = `test${Date.now()}@gmail.com`;
 
 describe('Registration Page UI test',()=>{
 beforeEach(()=>{ 
@@ -20,11 +21,11 @@ it('Personal Information Section Test' ,()=>{
    
     cy.get(s.fullNameField).should('be.visible')
      cy.get(s.fullNameLabel).should('be.visible').and('contain.text','Full Name *')
-     cy.get(s.fullNameInput).should('be.visible').and('be.enabled').type("Yasmin Barari").should('have.value',"Yasmin Barari")
+     cy.get(s.fullNameInput).should('be.visible').and('be.enabled').type("test test").should('have.value',"test test")
 cy.get(s.fullNameError).should('not.be.visible')
      cy.get(s.emailField).should('be.visible')
      cy.get(s.emailLabel).should('be.visible').and('contain.text','Email Address *')
-     cy.get(s.emailInput).should('be.visible').and ('be.enabled').type("yasmyn@gmail.com").should('have.value','yasmyn@gmail.com')
+     cy.get(s.emailInput).should('be.visible').and ('be.enabled').type(email).should('have.value',email)
 cy.get(s.emailError).should('not.be.visible')
      cy.get(s.phoneField).should('be.visible')
      cy.get(s.phoneLabel).should('be.visible').and('contain.text','Phone Number *')
@@ -105,7 +106,7 @@ cy.get(s.formMessage).should('be.visible').and('contain.text','Please correct th
 
 it("Click Register Empty Full Name",()=>{
 
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
@@ -130,7 +131,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Empty Email",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.phoneInput).type("9701")
+    cy.get(s.phoneInput).type("9701987654")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
     cy.get(s.passwordInput).type(123)
@@ -155,7 +156,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Empty Phone",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
     cy.get(s.passwordInput).type(123)
@@ -175,10 +176,10 @@ cy.get(s.confirmPasswordError).should('not.be.visible')
 cy.get(s.termsError).should('not.be.visible')
 });
 
-it("Click Register Empty DoB",()=>{
+it("Click Register Empty Date of Birth",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.genderMaleInput).check()
     cy.get(s.passwordInput).type(123)
@@ -201,7 +202,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Empty Gender",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01");
     cy.get(s.passwordInput).type(123)
@@ -224,7 +225,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Empty Password",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01");
     cy.get(s.genderMaleInput).check()
@@ -248,7 +249,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Empty Confirm Password",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01");
     cy.get(s.genderMaleInput).check()
@@ -260,8 +261,8 @@ it("Click Register Empty Confirm Password",()=>{
     cy.get(s.confirmPasswordError).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -271,7 +272,7 @@ cy.get(s.termsError).should('not.be.visible')
 it("Click Register Without Accepting Terms and Conditions",()=>{
 
     cy.get(s.fullNameInput).type("test test")
-    cy.get(s.emailInput).type("test@gmail.com")
+    cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01");
     cy.get(s.genderMaleInput).check()
@@ -284,8 +285,8 @@ it("Click Register Without Accepting Terms and Conditions",()=>{
     cy.get(s.termsError).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -309,7 +310,7 @@ it('Click Register with Invalid Email',()=>{
     cy.get(s.formMessage).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -320,7 +321,7 @@ cy.get(s.termsError).should('not.be.visible')
 
 it('Click Register with Invalid Phone Number',()=>{
     cy.get(s.fullNameInput).type('test test')
-   cy.get(s.emailInput).type("test@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("1234AB5678910")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
@@ -333,7 +334,7 @@ it('Click Register with Invalid Phone Number',()=>{
     cy.get(s.formMessage).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -344,7 +345,7 @@ cy.get(s.termsError).should('not.be.visible')
 
 it('Click Register with Password Mismatch',()=>{
     cy.get(s.fullNameInput).type('test test')
-   cy.get(s.emailInput).type("test@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
@@ -357,8 +358,8 @@ it('Click Register with Password Mismatch',()=>{
     cy.get(s.formMessage).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -366,9 +367,9 @@ cy.get(s.termsError).should('not.be.visible')
 
 })
 
-it('Click Register with Invalid DoB',()=>{
+it('Click Register with Invalid Date of Birth',()=>{
     cy.get(s.fullNameInput).type('test test')
-   cy.get(s.emailInput).type("test@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("12345678910")
     cy.get(s.dobInput).type("0012-02-44")
     cy.get(s.genderMaleInput).check()
@@ -381,8 +382,8 @@ it('Click Register with Invalid DoB',()=>{
     cy.get(s.formMessage).should('be.visible')
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
 cy.get(s.confirmPasswordError).should('not.be.visible')
@@ -391,8 +392,9 @@ cy.get(s.termsError).should('not.be.visible')
 })
 
 it('Click Register with Valid Entries genderMaleInput',()=>{
+    const email = `male${Date.now()}@gmail.com`;
     cy.get(s.fullNameInput).type('test test0')
-   cy.get(s.emailInput).type("test0@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("+1234567891")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderMaleInput).check()
@@ -405,8 +407,8 @@ it('Click Register with Valid Entries genderMaleInput',()=>{
     
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')
@@ -416,8 +418,9 @@ cy.get(s.termsError).should('not.be.visible')
 })
 
 it('Click Register with Valid Entries genderFemaleInput',()=>{
+    const email = `female${Date.now()}@gmail.com`;
     cy.get(s.fullNameInput).type('test test1')
-   cy.get(s.emailInput).type("test1@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("+1234567892")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderFemaleInput).check()
@@ -441,8 +444,9 @@ cy.get(s.termsError).should('not.be.visible')
 })
 
 it('Click Register with Valid Entries genderOtherInput',()=>{
+    const email = `other${Date.now()}@gmail.com`;
     cy.get(s.fullNameInput).type('test test2')
-   cy.get(s.emailInput).type("test2@gmail.com")
+   cy.get(s.emailInput).type(email)
     cy.get(s.phoneInput).type("+1234567893")
     cy.get(s.dobInput).type("2012-02-01")
     cy.get(s.genderOtherInput).check()
@@ -455,8 +459,8 @@ it('Click Register with Valid Entries genderOtherInput',()=>{
     
 
 cy.get(s.fullNameError).should('not.be.visible')
-//cy.get(s.emailError).should('not.be.visible')
-//cy.get(s.phoneError).should('not.be.visible')
+cy.get(s.emailError).should('not.be.visible')
+cy.get(s.phoneError).should('not.be.visible')
 cy.get(s.dobError).should('not.be.visible')
 cy.get(s.genderError).should('not.be.visible')
 cy.get(s.passwordError).should('not.be.visible')

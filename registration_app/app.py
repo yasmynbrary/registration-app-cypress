@@ -34,10 +34,10 @@ def validate(data):
 
     if not name: errors["full_name"] = "Please fill out this field."
     if not email: errors["email"] = "Please fill out this field."
-    elif not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
+    elif not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         errors["email"] = "Please enter a valid email address."
     if not phone: errors["phone"] = "Please fill out this field."
-    elif not re.fullmatch(r"[+]?\\d[\\d\\s()-]{5,19}", phone):
+    elif not re.fullmatch( r"[+]?\d[\d\s()-]{5,19}", phone):
         errors["phone"] = "Please enter a valid phone number."
     if not dob: errors["dob"] = "Please fill out this field."
     else:
